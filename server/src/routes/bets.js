@@ -1,0 +1,1 @@
+import {Router} from 'express';import {requireAuth} from '../middleware/auth.js';const r=Router();r.post('/',requireAuth,(_req,res)=>res.status(423).json({error:'Real-money bet placement is disabled pending licensing, approved odds feed and production risk controls.'}));r.get('/mine',requireAuth,(_req,res)=>res.json({bets:[]}));export default r;

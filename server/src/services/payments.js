@@ -1,0 +1,3 @@
+// Provider adapters are intentionally fail-closed. Obtain written betting approval before enabling either.
+export function providerStatus(){return {paystack:{configured:!!process.env.PAYSTACK_SECRET_KEY,approved:process.env.PAYSTACK_BETTING_APPROVED==='true'},flutterwave:{configured:!!process.env.FLUTTERWAVE_SECRET_KEY,approved:process.env.FLUTTERWAVE_BETTING_APPROVED==='true'}}}
+export function assertPaymentsEnabled(provider){if(process.env.ENABLE_REAL_MONEY!=='true')throw Object.assign(new Error('Real-money payments are disabled.'),{status:423});const p=providerStatus()[provider];if(!p||!p.configured||!p.approved)throw Object.assign(new Error('Provider is not configured and approved for betting transactions.'),{status:403});}
